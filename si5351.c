@@ -53,8 +53,8 @@ uint8_t i2c_bus_addr;
 bool clk_first_set[8];
 
 /* I2C0 pins */
-#define I2C0_SDA 12
-#define I2C0_SCL 13
+#define I2C0_SDA 4
+#define I2C0_SCL 5
 
 /********************/
 /* Public functions */
@@ -93,8 +93,10 @@ bool si5351_init(uint8_t i2c_addr, uint8_t xtal_load_c, uint32_t xo_freq, int32_
 
 	// Check for a device on the bus, bail out if it is not there
 	uint8_t reg_val = 0;
+	// Dummy read, will return PICO_ERROR_GENERIC if Si5351 is absent
+	reg_val = i2c_read_blocking(i2c0, i2c_bus_addr, NULL, 1, false);
 
-	if(reg_val == 0) {
+	if(reg_val != PICO_ERROR_GENERIC) {
 		// Wait for SYS_INIT flag to be clear, indicating that device is ready
 		uint8_t status_reg = 0;
 		do
