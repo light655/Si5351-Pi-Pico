@@ -53,8 +53,8 @@ uint8_t i2c_bus_addr;
 bool clk_first_set[8];
 
 /* I2C0 pins */
-#define I2C0_SDA 4
-#define I2C0_SCL 5
+#define I2C0_SDA 12
+#define I2C0_SCL 13
 
 /********************/
 /* Public functions */
