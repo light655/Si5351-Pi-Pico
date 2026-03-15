@@ -285,6 +285,7 @@ struct Si5351IntStatus
 };
 
 // Si5351(uint8_t i2c_addr = SI5351_BUS_BASE_ADDR);
+void si5351_set_i2c_pins(uint32_t, uint32_t);
 bool si5351_init(uint8_t, uint8_t, uint32_t, int32_t);
 void si5351_reset(void);
 uint8_t si5351_set_freq(uint64_t, enum si5351_clock);
