@@ -61,8 +61,8 @@ uint32_t i2c_scl_pin_ = 13;
 /********************/
 
 void si5351_set_i2c_pins(uint32_t i2c_sda_pin, uint32_t i2c_scl_pin) {
-	i2c_sda_pin = i2c_sda_pin_;
-	i2c_scl_pin = i2c_scl_pin_;
+	i2c_sda_pin_ = i2c_sda_pin;
+	i2c_scl_pin_ = i2c_scl_pin;
 	return;
 }
 
